@@ -9,7 +9,7 @@ class Batsman :
 
                 if 1 <= shot <= 6 :
                     return shot 
-                print("That's not valid shot, please give a shot in between 1-6") # if any errer chect ones hear
+                print("That's not valid shot, please give a shot in between 1-6")
 
             except ValueError:
                 print("Enter a valid  integer.")

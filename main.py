@@ -3,7 +3,7 @@ from bowler import Bowler
 from score_tracker import ScoreTracker
 from over_manager import OverManager
 from colour import RED,GREEN,BLUE,YELLOW,WHITE
-
+    
 def main():
     print("---CRICKET PRIMER LEAGUE---")
 
@@ -11,25 +11,25 @@ def main():
     bowler = Bowler()
     tracker = ScoreTracker()
     over = OverManager()
+    score = ScoreTracker()
 
-    while True :
-        print(f"\n Ball {over.current_ball} of {over.max_balls}")
+    while True : 
+            print(f"\n Ball {over.current_ball+1} of {over.max_balls}")
 
-        
-        user_run=batsman.play_shot()
-        ball = bowler.Bowl_ball()
-       
+            user_run = batsman.play_shot()
+            ball = bowler.Bowl_ball()
 
-        out = tracker.update_score(user_run,ball)
+            out = tracker.update_score(user_run,ball)
 
-        if out:
-            print(f"{RED} you are out {WHITE}")
-            break
+            if out:
+                print(f"{RED} you are out {WHITE}")
+                break
 
-        over.ball_bowled()
+            over.ball_bowled()
 
-        if over.over_completed:
-            print("\nover completed!")
+            if over.over_completed:
+                 print("\nOver completed!")
+                 break
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
